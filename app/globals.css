@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+  Design plan (frontend-design token system):
+  Color:
+    --paper:    #FAFAF7  (cool paper white, not warm cream - avoids the templated AI-design cliche)
+    --ink:      #1B2430  (near-navy charcoal, primary text)
+    --ink-soft: #5B6472  (secondary text)
+    --line:     #DCDCD4  (hairline rules, ledger grid)
+    --save:     #0B7A50  (deep emerald - money you keep)
+    --save-bg:  #E7F5EE
+    --spend:    #B54708  (burnt amber - money you're currently spending)
+    --spend-bg: #FBEEE3
+  Type:
+    Display: "Fraunces" (a characterful slab/serif with real weight range, ledger-ish gravitas)
+    Body: "Inter"
+    Numeric/data: "IBM Plex Mono" with tabular-nums - every dollar figure uses this: the page's
+                  signature is that money always renders like a typed ledger entry.
+  Layout: a vertical ledger column, hairline row dividers between line items, rounded-lg cards
+          (explicitly NOT zero-radius broadsheet) on a paper background with a faint dot grid.
+  Signature: the audit results table reads like a bank statement - tabular-nums, right-aligned
+             amounts, a colored ledger-stripe (green=save, amber=spend) on the left edge of each row.
+*/
+
+:root {
+  --paper: #fafaf7;
+  --ink: #1b2430;
+  --ink-soft: #5b6472;
+  --line: #dcdcd4;
+  --save: #0b7a50;
+  --save-bg: #e7f5ee;
+  --spend: #b54708;
+  --spend-bg: #fbeee3;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-save: var(--save);
+  --color-save-bg: var(--save-bg);
+  --color-spend: var(--spend);
+  --color-spend-bg: var(--spend-bg);
+  /*
+    Font stack note: the design plan calls for Fraunces (display), Inter (body), and
+    IBM Plex Mono (numeric/ledger). This sandbox has no network access to Google Fonts
+    at build time, so this file falls back to close system equivalents so `npm run build`
+    works here. On a real deploy target with network access, swap these three lines for
+    next/font/google loaders (Fraunces / Inter / IBM_Plex_Mono) - everything else in the
+    design (the tabular-nums ledger treatment, colors, layout) is unaffected either way.
+    See README.md "Decisions".
+  */
+  --font-sans: ui-sans-serif, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+}
+
+.font-mono-ledger {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
