@@ -30,6 +30,11 @@ five hardcoded, unit-tested rules — not a model guessing at what's a good deal
 
 ## Quick start
 
+**Requires Node 22.5+** (uses the built-in `node:sqlite` module — no native build
+tools needed, unlike `better-sqlite3`, which is exactly why this project doesn't use
+it: it broke on Windows behind a firewall that blocked the Node-headers download
+required to compile it).
+
 ```bash
 git clone <your-fork-url>
 cd ai-spend-audit

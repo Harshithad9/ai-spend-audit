@@ -70,7 +70,7 @@ flowchart TD
 - **Tailwind CSS.** Fast enough to hit the Lighthouse/accessibility bar without hand
   rolling a design system in a week, while still allowing the specific ledger-styled
   tokens in `globals.css` rather than a pre-built component library's default look.
-- **SQLite (`better-sqlite3`)** instead of provisioning Supabase/Firebase/Postgres for
+- **SQLite (Node's built-in `node:sqlite` module)** instead of provisioning Supabase/Firebase/Postgres for
   an assessment project. It's a real, ACID, queryable relational database — not a JSON
   file — so the swap to Postgres later is a rewrite of `lib/db.ts` and `lib/store.ts`
   only; nothing in the routes or pages talks to the database directly. The tradeoff:
@@ -89,7 +89,7 @@ things in this MVP stop being acceptable and become the actual re-architecture:
    filesystem between invocations. This needs to become managed Postgres (Supabase was
    the other option already scoped in the brief) with connection pooling (PgBouncer or
    Supabase's built-in pooler), so `lib/db.ts` becomes a `pg` or `postgres.js` client
-   instead of a `better-sqlite3` handle — everything above that layer is unchanged by
+   instead of a `node:sqlite` handle — everything above that layer is unchanged by
    design.
 2. **Rate limiting.** The current fixed-window-per-IP limiter lives in the same SQLite
    file being hammered by real traffic, and it's not shared across function instances

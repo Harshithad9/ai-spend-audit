@@ -1,5 +1,8 @@
 {
   "name": "ai-spend-audit",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +13,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "better-sqlite3": "^12.11.1",
     "nanoid": "^6.0.0",
     "next": "16.2.10",
     "react": "19.2.4",
@@ -18,8 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^20",
+    "@types/node": "^22.20.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.0.3",
