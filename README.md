@@ -1,4 +1,4 @@
-# Ledger — AI Spend Audit
+<!-- # Ledger — AI Spend Audit
 
 A free, no-login tool that audits what a team pays across Cursor, Copilot, Claude,
 ChatGPT, Gemini, Windsurf, and direct API usage, and tells them what to downgrade,
@@ -114,4 +114,279 @@ Five trade-offs, and why:
 | `lib/rateLimit.ts` | Abuse protection for public endpoints |
 | `app/page.tsx`, `components/SpendForm.tsx` | Landing page + input form |
 | `app/audit/[id]/page.tsx` | Results page, OG image, lead capture |
-| `lib/__tests__/auditEngine.test.ts` | The 8 required tests |
+| `lib/__tests__/auditEngine.test.ts` | The 8 required tests | -->
+
+
+# Ledger — AI Spend Audit
+
+A free, no-login tool that audits what a team pays across Cursor, GitHub Copilot, Claude, ChatGPT, Gemini, Windsurf, and direct API usage. It analyzes subscriptions, identifies unnecessary spending, recommends optimizations, and generates a shareable audit report within seconds.
+
+---
+
+## ✅ Status
+
+**Production-ready MVP**
+
+This project has been fully implemented, tested, and deployed. It includes:
+
+- ✅ Deterministic AI spend audit engine
+- ✅ AI-generated personalized summaries with graceful fallback
+- ✅ SQLite-backed persistence
+- ✅ Transactional email integration (Resend)
+- ✅ Shareable audit reports
+- ✅ Abuse protection (Rate Limiting + Honeypot)
+- ✅ Unit tests
+- ✅ GitHub Actions CI
+- ✅ Live deployment on Render
+
+---
+
+## 🌐 Live Demo
+
+**Deployed Application**
+
+https://ai-spend-audit-x8ps.onrender.com
+
+---
+
+## 📸 Screenshots
+
+### Landing Page
+
+![Landing Page]("C:\Users\rakshith\Downloads\ai-spend-audit\ai-spend-audit\screenshots\landing_page.png")
+
+### Audit Result – No Savings Found
+
+![No Savings]("C:\Users\rakshith\Downloads\ai-spend-audit\ai-spend-audit\screenshots\no-savings.png")
+
+### Audit Result – Savings Found
+
+![Savings Found]("C:\Users\rakshith\Downloads\ai-spend-audit\ai-spend-audit\screenshots\savings.png")
+
+---
+
+# What it does
+
+Ledger helps teams identify unnecessary AI subscription costs.
+
+The application audits subscriptions across popular AI products and recommends actions such as:
+
+- Reduce unused seats
+- Downgrade expensive plans
+- Remove redundant subscriptions
+- Switch to lower-cost alternatives
+
+Each recommendation includes estimated monthly and annual savings.
+
+Every recommendation is generated using deterministic business rules and supported by current pricing data rather than AI guesses.
+
+---
+
+# Features
+
+- AI subscription audit
+- Savings calculation
+- Rule-based recommendation engine
+- AI-generated personalized summary
+- Graceful fallback when AI is unavailable
+- SQLite persistence
+- Shareable audit links
+- Lead capture form
+- Transactional confirmation email
+- Open Graph preview image
+- Rate limiting
+- Honeypot protection
+- Responsive UI
+- Automated unit tests
+- GitHub Actions CI pipeline
+
+---
+
+# Tech Stack
+
+## Frontend
+
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS
+
+## Backend
+
+- Next.js API Routes
+- SQLite (`node:sqlite`)
+- Resend Email API
+
+## Testing
+
+- Vitest
+
+## Deployment
+
+- Render
+
+---
+
+# Quick Start
+
+## Requirements
+
+- Node.js 24+
+- npm
+
+Clone the repository
+
+```bash
+git clone https://github.com/Harshithad9/ai-spend-audit.git
+cd ai-spend-audit
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Create environment file
+
+```bash
+cp .env.example .env.local
+```
+
+Start development server
+
+```bash
+npm run dev
+```
+
+Open
+
+```
+http://localhost:3000
+```
+
+---
+
+# Running Tests
+
+```bash
+npx vitest run
+```
+
+---
+
+# Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+# Deployment
+
+The application is currently deployed on **Render**.
+
+Because the project uses SQLite (`node:sqlite`), it is best suited for platforms that support persistent storage such as Render or Fly.io.
+
+Optional environment variables:
+
+```
+ANTHROPIC_API_KEY
+RESEND_API_KEY
+RESEND_FROM_EMAIL
+NEXT_PUBLIC_SITE_URL
+```
+
+The application works even without AI or email keys by gracefully falling back to deterministic summaries and skipping email delivery.
+
+---
+
+# Architecture Decisions
+
+## SQLite
+
+SQLite was selected to keep the MVP lightweight and easy to deploy while maintaining a proper relational database.
+
+---
+
+## Rule-Based Audit Engine
+
+Recommendations are generated using deterministic business rules rather than LLM reasoning to ensure every savings calculation is explainable and testable.
+
+---
+
+## AI Summary
+
+The AI summary enhances readability but is never required.
+
+If the LLM fails or times out, the application automatically generates a deterministic summary.
+
+---
+
+## Security
+
+Public endpoints are protected using:
+
+- Rate Limiting
+- Honeypot validation
+
+This reduces automated abuse without requiring CAPTCHA.
+
+---
+
+## Testing Strategy
+
+Unit tests focus on the audit engine because it contains the core business logic responsible for all savings calculations.
+
+---
+
+# Repository Structure
+
+| File | Description |
+|------|-------------|
+| `lib/pricing.ts` | Pricing catalog |
+| `lib/auditEngine.ts` | Audit logic |
+| `lib/aiSummary.ts` | AI summary generation |
+| `lib/db.ts` | SQLite database |
+| `lib/store.ts` | Persistence layer |
+| `lib/rateLimit.ts` | Rate limiting |
+| `app/page.tsx` | Landing page |
+| `app/audit/[id]/page.tsx` | Results page |
+| `app/api` | Backend API routes |
+| `lib/__tests__` | Unit tests |
+
+---
+
+# Documentation
+
+Additional documentation included in this repository:
+
+- ARCHITECTURE.md
+- DEVLOG.md
+- REFLECTION.md
+- TESTS.md
+- PRICING_DATA.md
+- PROMPTS.md
+- GTM.md
+- ECONOMICS.md
+- LANDING_COPY.md
+- METRICS.md
+- USER_INTERVIEWS.md
+
+---
+
+# Continuous Integration
+
+GitHub Actions automatically runs on every push to the **main** branch and performs:
+
+- Dependency installation
+- Build verification
+- Unit tests
+
+---
+
+# License
+
+This project was created as part of an AI Full Stack assessment and is intended for educational and evaluation purposes.
