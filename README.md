@@ -153,15 +153,15 @@ https://ai-spend-audit-x8ps.onrender.com
 
 ### Landing Page
 
-![Landing Page]("C:\Users\rakshith\Downloads\ai-spend-audit\ai-spend-audit\screenshots\landing_page.png")
+![Landing Page](screenshots/landing_page.png)
 
 ### Audit Result – No Savings Found
 
-![No Savings]("C:\Users\rakshith\Downloads\ai-spend-audit\ai-spend-audit\screenshots\no-savings.png")
+![No Savings](screenshots/no-savings.png)
 
 ### Audit Result – Savings Found
 
-![Savings Found]("C:\Users\rakshith\Downloads\ai-spend-audit\ai-spend-audit\screenshots\savings.png")
+![Savings Found](screenshots/savings.png)
 
 ---
 
